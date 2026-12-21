@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>高一數學第一冊｜期末考浮誇抽題機</title>
+  <title>高一期末考浮誇抽題機｜數學＋國文雙科版</title>
   <style>
     :root {
       --bg1: #fff6e5;
@@ -31,7 +31,7 @@
       min-height: 100vh;
       background: linear-gradient(135deg, var(--bg1), var(--bg2));
       color: var(--text);
-      padding: 24px 16px 60px;
+      padding: 24px 16px 64px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -39,13 +39,12 @@
 
     .container {
       width: 100%;
-      max-width: 780px;
+      max-width: 820px;
     }
 
     header {
       text-align: center;
       margin-bottom: 18px;
-      position: relative;
     }
 
     header h1 {
@@ -61,14 +60,48 @@
     header p {
       color: var(--muted);
       font-size: 0.98rem;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
 
-    .sound-toggle {
+    .subject-switcher {
+      display: inline-flex;
+      background: #e5e7eb;
+      padding: 4px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      gap: 4px;
+    }
+
+    .subject-btn {
+      border: none;
+      background: transparent;
+      color: #374151;
+      padding: 7px 18px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .subject-btn.active {
+      background: #4f46e5;
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(79, 70, 229, 0.3);
+    }
+
+    .toolbar-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .top-btn {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 6px 14px;
+      padding: 7px 14px;
       border-radius: 999px;
       border: 1px solid #d1d5db;
       background: #ffffff;
@@ -80,21 +113,27 @@
       transition: all 0.2s;
     }
 
-    .sound-toggle:hover {
+    .top-btn:hover {
       border-color: var(--primary);
       color: var(--primary);
     }
 
-    .sound-toggle.muted {
+    .top-btn.muted {
       background: #f3f4f6;
       color: #6b7280;
+    }
+
+    .top-btn.active-board {
+      background: #eef2ff;
+      border-color: var(--primary);
+      color: var(--primary);
     }
 
     .stats-bar {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 10px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .stat-box {
@@ -117,21 +156,34 @@
       color: var(--primary);
     }
 
+    .filters-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
     .filters {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
       justify-content: center;
-      margin-bottom: 16px;
+      align-items: center;
+    }
+
+    .filter-label {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #4b5563;
     }
 
     .filter-btn {
       border: 1px solid var(--border);
       background: var(--card);
       color: var(--text);
-      padding: 7px 14px;
+      padding: 6px 13px;
       border-radius: 999px;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       cursor: pointer;
       transition: all 0.2s;
     }
@@ -145,6 +197,13 @@
       background: var(--primary);
       color: #fff;
       border-color: var(--primary);
+      font-weight: 700;
+    }
+
+    .diff-btn.active {
+      background: #d97706;
+      border-color: #d97706;
+      color: #fff;
       font-weight: 700;
     }
 
@@ -182,6 +241,21 @@
     .badge-type {
       background: #fef3c7;
       color: #b45309;
+    }
+
+    .badge-diff-1 {
+      background: #dcfce7;
+      color: #15803d;
+    }
+
+    .badge-diff-2 {
+      background: #ffedd5;
+      color: #c2410c;
+    }
+
+    .badge-diff-3 {
+      background: #fee2e2;
+      color: #b91c1c;
     }
 
     .badge-num {
@@ -370,6 +444,90 @@
       border-left: 4px solid var(--primary);
     }
 
+    /* === 小白板區塊 === */
+    .whiteboard-card {
+      margin-top: 18px;
+      background: var(--card);
+      border-radius: 20px;
+      padding: 18px 20px;
+      box-shadow: 0 10px 26px rgba(31, 41, 55, 0.07);
+      border: 1px solid var(--border);
+      display: none;
+    }
+
+    .whiteboard-card.show {
+      display: block;
+    }
+
+    .wb-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .wb-title {
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: #111827;
+    }
+
+    .wb-tools {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .color-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid #e5e7eb;
+      cursor: pointer;
+      transition: transform 0.15s;
+    }
+
+    .color-dot.active {
+      transform: scale(1.2);
+      border-color: #111827;
+      box-shadow: 0 0 0 2px #fff, 0 0 0 4px #4f46e5;
+    }
+
+    .wb-btn {
+      padding: 5px 11px;
+      border-radius: 8px;
+      border: 1px solid #d1d5db;
+      background: #f9fafb;
+      color: #374151;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .wb-btn:hover {
+      background: #f3f4f6;
+    }
+
+    .wb-btn.active-tool {
+      background: #4f46e5;
+      color: #fff;
+      border-color: #4f46e5;
+    }
+
+    #whiteboardCanvas {
+      width: 100%;
+      height: 260px;
+      border: 2px dashed #cbd5e1;
+      border-radius: 14px;
+      background: #fcfdff;
+      touch-action: none;
+      cursor: crosshair;
+      display: block;
+    }
+
     /* === 答對時跳出在螢幕正中間的彩虹字體橫幅 === */
     .center-rainbow-overlay {
       position: fixed;
@@ -515,6 +673,9 @@
       .card {
         padding: 20px 16px;
       }
+      #whiteboardCanvas {
+        height: 220px;
+      }
     }
   </style>
 </head>
@@ -530,12 +691,24 @@
 
   <div class="container">
     <header>
-      <h1>高一數學第一冊｜期末考浮誇抽題機</h1>
-      <p>龍騰版核心 30 題隨機抽考，答對彩虹跳出吹爆你、答錯大震動暖爆你</p>
-      <button type="button" class="sound-toggle" id="soundToggle">
-        <span id="soundIcon">🔊</span>
-        <span id="soundLabel">音效已開啟</span>
-      </button>
+      <h1 id="mainTitle">高一數學第一冊｜期末考浮誇抽題機</h1>
+      <p id="mainSubtitle">龍騰版核心 30 題隨機抽考，支援難度篩選、隨手算小白板與浮誇回饋</p>
+
+      <div class="subject-switcher" role="group" aria-label="切換科目">
+        <button type="button" class="subject-btn active" data-subject="math">📐 數學第一冊</button>
+        <button type="button" class="subject-btn" data-subject="chinese">📚 國文第一冊</button>
+      </div>
+
+      <div class="toolbar-top">
+        <button type="button" class="top-btn" id="soundToggle">
+          <span id="soundIcon">🔊</span>
+          <span id="soundLabel">音效已開啟</span>
+        </button>
+        <button type="button" class="top-btn active-board" id="boardToggle">
+          <span>✏️</span>
+          <span id="boardLabel">小白板：顯示中</span>
+        </button>
+      </div>
     </header>
 
     <div class="stats-bar">
@@ -557,18 +730,23 @@
       </div>
     </div>
 
-    <div class="filters" id="filterBar">
-      <button class="filter-btn active" data-unit="ALL">全部單元（30題）</button>
-      <button class="filter-btn" data-unit="數與式與絕對值">數與式與絕對值</button>
-      <button class="filter-btn" data-unit="指數與常用對數">指數與常用對數</button>
-      <button class="filter-btn" data-unit="多項式與一元二次方程式">多項式與一元二次方程式</button>
-      <button class="filter-btn" data-unit="直線與圓方程式">直線與圓方程式</button>
+    <div class="filters-group">
+      <div class="filters" id="unitFilterBar"></div>
+
+      <div class="filters" id="diffFilterBar">
+        <span class="filter-label">難度：</span>
+        <button class="filter-btn diff-btn active" data-diff="ALL">全部難度</button>
+        <button class="filter-btn diff-btn" data-diff="1">★ 基礎暖身</button>
+        <button class="filter-btn diff-btn" data-diff="2">★★ 進階挑戰</button>
+        <button class="filter-btn diff-btn" data-diff="3">★★★ 魔王高難度</button>
+      </div>
     </div>
 
     <main class="card" id="quizCard">
       <div class="meta-row">
         <span class="badge badge-unit" id="qUnit">單元</span>
         <span class="badge badge-type" id="qType">題型</span>
+        <span class="badge badge-diff-1" id="qDiff">難度</span>
         <span class="badge-num" id="qNum">題號 #1</span>
       </div>
 
@@ -590,16 +768,57 @@
       </div>
     </main>
 
+    <!-- 隨手算小白板 -->
+    <section class="whiteboard-card show" id="whiteboardCard" aria-label="隨手算小白板">
+      <div class="wb-header">
+        <div class="wb-title">✏️ 隨手算 / 筆記小白板（支援滑鼠 / 觸控筆）</div>
+        <div class="wb-tools">
+          <button type="button" class="color-dot active" data-color="#111827" style="background:#111827" title="黑筆"></button>
+          <button type="button" class="color-dot" data-color="#2563eb" style="background:#2563eb" title="藍筆"></button>
+          <button type="button" class="color-dot" data-color="#dc2626" style="background:#dc2626" title="紅筆"></button>
+          <button type="button" class="wb-btn" id="eraserBtn">橡皮擦</button>
+          <button type="button" class="wb-btn" id="clearBoardBtn">清空小白板</button>
+        </div>
+      </div>
+      <canvas id="whiteboardCanvas"></canvas>
+    </section>
+
     <footer>高一資訊科技期末專題｜HTML + CSS + JavaScript 靜態網頁（GitHub Pages 部署）</footer>
   </div>
 
   <script>
-    // === 30 題龍騰版普高數學第一冊題庫（是非題已統一轉為兩選項選擇題） ===
-    const questionBank = [
-      // 一、數與式與絕對值（1～7）
+    // === 科目設定 ===
+    const subjectConfig = {
+      math: {
+        title: "高一數學第一冊｜期末考浮誇抽題機",
+        subtitle: "龍騰版數學核心 30 題隨機抽考，支援難度篩選、隨手算小白板與浮誇回饋",
+        prefix: "數",
+        units: [
+          "數與式與絕對值",
+          "指數與常用對數",
+          "多項式與一元二次方程式",
+          "直線與圓方程式"
+        ]
+      },
+      chinese: {
+        title: "高一國文第一冊｜期末考浮誇抽題機",
+        subtitle: "龍騰版國文核心 30 題隨機抽考，支援難度篩選、隨手算小白板與浮誇回饋",
+        prefix: "國",
+        units: [
+          "現代散文與新詩",
+          "古典寓言與世說新語",
+          "語文常識、修辭與形音義",
+          "應用文、書信與文學體裁"
+        ]
+      }
+    };
+
+    // === 30 題龍騰版普高數學第一冊題庫 ===
+    const mathQuestions = [
       {
         id: 1,
         unit: "數與式與絕對值",
+        difficulty: 1,
         type: "single",
         question: "若 a, b 為實數且 a < b，則 a² < b² 恆成立。",
         options: ["(A) 是", "(B) 否"],
@@ -609,6 +828,7 @@
       {
         id: 2,
         unit: "數與式與絕對值",
+        difficulty: 2,
         type: "single",
         question: "化簡 √(3 + 2√2) 的結果為下列何者？",
         options: ["(A) 1 + √2", "(B) √2 - 1", "(C) 2 + √2", "(D) 3 + √2"],
@@ -618,6 +838,7 @@
       {
         id: 3,
         unit: "數與式與絕對值",
+        difficulty: 1,
         type: "single",
         question: "在數線上，滿足 |x - 2| ≤ 5 的整數 x 共有幾個？",
         options: ["(A) 9 個", "(B) 10 個", "(C) 11 個", "(D) 12 個"],
@@ -627,6 +848,7 @@
       {
         id: 4,
         unit: "數與式與絕對值",
+        difficulty: 2,
         type: "multiple",
         question: "【多選】關於絕對值不等式 |x - 3| > 4，下列敘述哪些正確？",
         options: [
@@ -641,6 +863,7 @@
       {
         id: 5,
         unit: "數與式與絕對值",
+        difficulty: 2,
         type: "single",
         question: "設 x = 1 / (√5 - 2)，則 x - 1/x 之值為何？",
         options: ["(A) 4", "(B) 2√5", "(C) 2", "(D) 0"],
@@ -650,6 +873,7 @@
       {
         id: 6,
         unit: "數與式與絕對值",
+        difficulty: 1,
         type: "single",
         question: "任意兩個有理數之間，必定存在至少一個有理數，也必定存在至少一個無理數。",
         options: ["(A) 是", "(B) 否"],
@@ -659,17 +883,17 @@
       {
         id: 7,
         unit: "數與式與絕對值",
+        difficulty: 2,
         type: "single",
         question: "算幾不等式指出：對正實數 a, b，(a+b)/2 ≥ √(ab)。若 x > 0，則 x + 9/x 的最小值為何？",
         options: ["(A) 3", "(B) 6", "(C) 9", "(D) 12"],
         answer: [1],
         explanation: "答案：(B)。x + 9/x ≥ 2√(x · 9/x) = 2√9 = 6，當 x = 3 時等號成立。"
       },
-
-      // 二、指數與常用對數（8～15）
       {
         id: 8,
         unit: "指數與常用對數",
+        difficulty: 1,
         type: "single",
         question: "對任意實數 x，指數函數 y = 2ˣ 的圖形都在 x 軸上方，且恆為嚴格遞增函數。",
         options: ["(A) 是", "(B) 否"],
@@ -679,6 +903,7 @@
       {
         id: 9,
         unit: "指數與常用對數",
+        difficulty: 1,
         type: "single",
         question: "計算 (8/27)^(-1/3) 的值為何？",
         options: ["(A) 2/3", "(B) 3/2", "(C) -3/2", "(D) 9/4"],
@@ -688,6 +913,7 @@
       {
         id: 10,
         unit: "指數與常用對數",
+        difficulty: 1,
         type: "single",
         question: "已知 log₁₀ 2 ≈ 0.3010，則 log₁₀ 5 約為多少？",
         options: ["(A) 0.1505", "(B) 0.6020", "(C) 0.6990", "(D) 1.3010"],
@@ -697,6 +923,7 @@
       {
         id: 11,
         unit: "指數與常用對數",
+        difficulty: 3,
         type: "multiple",
         question: "【多選】設 log₁₀ N = 3.4771，下列關於正數 N 的敘述哪些正確？",
         options: [
@@ -711,6 +938,7 @@
       {
         id: 12,
         unit: "指數與常用對數",
+        difficulty: 3,
         type: "single",
         question: "方程式 4ˣ - 2ˣ⁺¹ - 8 = 0 的實數解 x 為何？",
         options: ["(A) 1", "(B) 2", "(C) 3", "(D) 4"],
@@ -720,6 +948,7 @@
       {
         id: 13,
         unit: "指數與常用對數",
+        difficulty: 1,
         type: "single",
         question: "log₁₀(a + b) = log₁₀ a + log₁₀ b 對所有正實數 a, b 都成立。",
         options: ["(A) 是", "(B) 否"],
@@ -729,6 +958,7 @@
       {
         id: 14,
         unit: "指數與常用對數",
+        difficulty: 3,
         type: "single",
         question: "若 5ˣ = 100，則 x 最接近下列哪一個整數？",
         options: ["(A) 2", "(B) 3", "(C) 4", "(D) 5"],
@@ -738,17 +968,17 @@
       {
         id: 15,
         unit: "指數與常用對數",
+        difficulty: 2,
         type: "multiple",
         question: "【多選】下列哪些對數值為負數？",
         options: ["(A) log₁₀ 0.5", "(B) log₁₀ 1", "(C) log₁₀ (1/100)", "(D) log₁₀ 10"],
         answer: [0, 2],
         explanation: "答案：(A)、(C)。底數大於 1 時，真數介於 0 與 1 之間則對數值為負。"
       },
-
-      // 三、多項式與一元二次方程式（16～22）
       {
         id: 16,
         unit: "多項式與一元二次方程式",
+        difficulty: 1,
         type: "single",
         question: "一元二次方程式 ax² + bx + c = 0（a ≠ 0）若判別式 Δ = b² - 4ac < 0，則在實數系中無實根。",
         options: ["(A) 是", "(B) 否"],
@@ -758,6 +988,7 @@
       {
         id: 17,
         unit: "多項式與一元二次方程式",
+        difficulty: 2,
         type: "single",
         question: "已知一元二次方程式 x² - 5x + 6 = 0 的兩根為 α, β，則 α² + β² 之值為何？",
         options: ["(A) 13", "(B) 19", "(C) 25", "(D) 37"],
@@ -767,6 +998,7 @@
       {
         id: 18,
         unit: "多項式與一元二次方程式",
+        difficulty: 2,
         type: "single",
         question: "以 x - 2 除多項式 f(x) = x³ - 3x² + kx + 4，所得餘式為 6，則常數 k 為何？",
         options: ["(A) 2", "(B) 3", "(C) 4", "(D) 6"],
@@ -776,6 +1008,7 @@
       {
         id: 19,
         unit: "多項式與一元二次方程式",
+        difficulty: 2,
         type: "multiple",
         question: "【多選】關於二次函數 f(x) = -2(x - 1)² + 7 的圖形，下列敘述哪些正確？",
         options: [
@@ -790,6 +1023,7 @@
       {
         id: 20,
         unit: "多項式與一元二次方程式",
+        difficulty: 2,
         type: "single",
         question: "若 x - 1 為多項式 x³ + ax² - 4x + 2 的因式，則 a 的值為何？",
         options: ["(A) -1", "(B) 0", "(C) 1", "(D) 2"],
@@ -799,6 +1033,7 @@
       {
         id: 21,
         unit: "多項式與一元二次方程式",
+        difficulty: 2,
         type: "single",
         question: "二次不等式 x² - 2x + 5 > 0 的解為所有實數。",
         options: ["(A) 是", "(B) 否"],
@@ -808,17 +1043,17 @@
       {
         id: 22,
         unit: "多項式與一元二次方程式",
+        difficulty: 1,
         type: "single",
         question: "一元二次方程式 2x² + 4x + k = 0 有兩個相等實根，則 k 的值為何？",
         options: ["(A) 1", "(B) 2", "(C) 4", "(D) 8"],
         answer: [1],
         explanation: "答案：(B)。重根條件 Δ = 4² - 4(2)(k) = 16 - 8k = 0 ⇒ k = 2。"
       },
-
-      // 四、直線與圓方程式（23～30）
       {
         id: 23,
         unit: "直線與圓方程式",
+        difficulty: 1,
         type: "single",
         question: "平面上兩條不重合的直線，若斜率相等，則兩線必定平行。",
         options: ["(A) 是", "(B) 否"],
@@ -828,6 +1063,7 @@
       {
         id: 24,
         unit: "直線與圓方程式",
+        difficulty: 1,
         type: "single",
         question: "圓方程式 (x + 3)² + (y - 4)² = 25 的圓心座標與半徑分別為何？",
         options: [
@@ -842,6 +1078,7 @@
       {
         id: 25,
         unit: "直線與圓方程式",
+        difficulty: 2,
         type: "single",
         question: "過點 A(1, 2) 且與直線 3x - 4y + 1 = 0 平行的直線方程式為何？",
         options: [
@@ -856,6 +1093,7 @@
       {
         id: 26,
         unit: "直線與圓方程式",
+        difficulty: 3,
         type: "multiple",
         question: "【多選】已知圓 C : x² + y² - 4x + 6y - 12 = 0，下列敘述哪些正確？",
         options: [
@@ -870,6 +1108,7 @@
       {
         id: 27,
         unit: "直線與圓方程式",
+        difficulty: 2,
         type: "single",
         question: "點 P(2, 3) 到直線 3x + 4y - 8 = 0 的距離為何？",
         options: ["(A) 2", "(B) 3", "(C) 4", "(D) 5"],
@@ -879,6 +1118,7 @@
       {
         id: 28,
         unit: "直線與圓方程式",
+        difficulty: 1,
         type: "single",
         question: "若圓的圓心到某直線的距離小於該圓的半徑，則此直線與圓恰有一個交點。",
         options: ["(A) 是", "(B) 否"],
@@ -888,6 +1128,7 @@
       {
         id: 29,
         unit: "直線與圓方程式",
+        difficulty: 3,
         type: "single",
         question: "過圓 x² + y² = 25 上一點 (3, 4) 的切線方程式為何？",
         options: [
@@ -902,6 +1143,7 @@
       {
         id: 30,
         unit: "直線與圓方程式",
+        difficulty: 3,
         type: "single",
         question: "已知兩點 A(-1, 2) 與 B(3, 6)，以線段 AB 為直徑的圓方程式為何？",
         options: [
@@ -915,6 +1157,411 @@
       }
     ];
 
+    // === 30 題龍騰版普高國文第一冊題庫 ===
+    const chineseQuestions = [
+      {
+        id: 1,
+        unit: "現代散文與新詩",
+        difficulty: 1,
+        type: "single",
+        question: "新詩講究節奏、意象與留白，閱讀時通常需要結合生活經驗與聯想來體會言外之意。",
+        options: ["(A) 是", "(B) 否"],
+        answer: [0],
+        explanation: "答案：(A) 是。新詩透過意象經營與分行節奏傳達情感與哲理，讀法與一般敘事白話文略有不同。"
+      },
+      {
+        id: 2,
+        unit: "現代散文與新詩",
+        difficulty: 1,
+        type: "single",
+        question: "現代散文在描寫記憶、親情或旅行經驗時，常透過「具體景物或物件」承載抽象情感。這種手法主要是在強化下列哪一項效果？",
+        options: [
+          "(A) 讓情感有具體的寄託與畫面感",
+          "(B) 刻意增加文言句式的艱深程度",
+          "(C) 取代所有人物對話與情節推展",
+          "(D) 讓文章完全排除主觀感受"
+        ],
+        answer: [0],
+        explanation: "答案：(A)。藉物抒情或以景襯情能使抽象記憶與情感更鮮明立體。"
+      },
+      {
+        id: 3,
+        unit: "現代散文與新詩",
+        difficulty: 1,
+        type: "single",
+        question: "在現代詩賞析中，「意象」最貼近下列哪一種說明？",
+        options: [
+          "(A) 字典裡的標準注音與部首",
+          "(B) 詩人用語言描繪出能引發讀者感官聯想的具體畫面或物象",
+          "(C) 詩歌固定的格律與平仄規定",
+          "(D) 整首詩的字數統計"
+        ],
+        answer: [1],
+        explanation: "答案：(B)。意象是外在事物與內在情思交融後呈現的鮮明形象。"
+      },
+      {
+        id: 4,
+        unit: "現代散文與新詩",
+        difficulty: 2,
+        type: "multiple",
+        question: "【多選】關於現代散文的寫作特色，下列敘述哪些正確？",
+        options: [
+          "(A) 題材多元，可從日常瑣事、成長經驗延伸至文化反思",
+          "(B) 結構較具彈性，常採倒敘、插敘或空間跳躍",
+          "(C) 必須嚴格遵守近體詩的對仗與押韻規則",
+          "(D) 往往兼具抒情、敘事與說理的筆法"
+        ],
+        answer: [0, 1, 3],
+        explanation: "答案：(A)、(B)、(D)。現代散文不受近體詩格律限制，故 (C) 錯誤。"
+      },
+      {
+        id: 5,
+        unit: "現代散文與新詩",
+        difficulty: 1,
+        type: "single",
+        question: "散文中若出現「時間跳躍」或「今昔對照」，通常是為了凸顯人物心境的轉變或事物的變遷。",
+        options: ["(A) 是", "(B) 否"],
+        answer: [0],
+        explanation: "答案：(A) 是。今昔對照能清楚呈現成長、離別或時代推移帶來的感受差異。"
+      },
+      {
+        id: 6,
+        unit: "現代散文與新詩",
+        difficulty: 2,
+        type: "single",
+        question: "閱讀抒情散文時，若只抓著「表面發生了什麼事」而不去感受「作者為何在意這件事」，最容易忽略下列哪一項重點？",
+        options: [
+          "(A) 標點符號的種類",
+          "(B) 情感脈絡與主旨意涵",
+          "(C) 段落的字體大小",
+          "(D) 頁碼的編排順序"
+        ],
+        answer: [1],
+        explanation: "答案：(B)。抒情散文的核心常在於情感轉折與深層體悟，而非單純事件流水帳。"
+      },
+      {
+        id: 7,
+        unit: "現代散文與新詩",
+        difficulty: 2,
+        type: "multiple",
+        question: "【多選】在分析新詩的修辭與表現技巧時，下列哪些做法有助於理解詩意？",
+        options: [
+          "(A) 留意重複出現的詞語或句型，觀察其強調的重點",
+          "(B) 思考「喻體」與「喻旨」之間的相似性",
+          "(C) 將詩句拆解後只看單字，完全忽略上下文語境",
+          "(D) 體會分行與停頓所造成的語氣張力"
+        ],
+        answer: [0, 1, 3],
+        explanation: "答案：(A)、(B)、(D)。詩句須放在整體語境與分行節奏中理解，故 (C) 錯誤。"
+      },
+      {
+        id: 8,
+        unit: "現代散文與新詩",
+        difficulty: 1,
+        type: "single",
+        question: "下列哪一種寫作策略，最能讓寫景散文避免淪為「導覽手冊式的景物清單」？",
+        options: [
+          "(A) 融合個人觀點、感官體驗與情緒氛圍",
+          "(B) 把所有景點門票價格與營業時間寫清楚",
+          "(C) 每一段都用完全相同的句型開頭",
+          "(D) 只堆疊專有名詞而不做任何描寫"
+        ],
+        answer: [0],
+        explanation: "答案：(A)。加入主觀感受與視角轉換，景物才會活起來。"
+      },
+      {
+        id: 9,
+        unit: "古典寓言與世說新語",
+        difficulty: 1,
+        type: "single",
+        question: "《世說新語》是一部筆記小說，主要記載漢末至魏晉時期名士的言行軼事與機智應對。",
+        options: ["(A) 是", "(B) 否"],
+        answer: [0],
+        explanation: "答案：(A) 是。《世說新語》由南朝宋劉義慶組織文人編撰，以短小精悍的軼事見長。"
+      },
+      {
+        id: 10,
+        unit: "古典寓言與世說新語",
+        difficulty: 1,
+        type: "single",
+        question: "閱讀古典寓言時，最關鍵的閱讀步驟之一是區分「故事表層情節」與「背後寄寓的道理」。下列哪一項最符合寓言的文體特性？",
+        options: [
+          "(A) 以虛構或簡短故事寄託勸誡、諷刺或人生智慧",
+          "(B) 必須以第一人稱撰寫完整的自傳年表",
+          "(C) 重點在於詳細考證歷史朝代更迭",
+          "(D) 篇幅通常長達數十萬字並分章回"
+        ],
+        answer: [0],
+        explanation: "答案：(A)。寓言常藉動物、植物或日常情境寄託道理，簡潔而耐人尋味。"
+      },
+      {
+        id: 11,
+        unit: "古典寓言與世說新語",
+        difficulty: 2,
+        type: "single",
+        question: "《世說新語》中的人物對話常展現機智、率真或風度。閱讀這類文本時，除了字面意思，還應特別留意什麼？",
+        options: [
+          "(A) 說話情境、言外之意與人物性格",
+          "(B) 紙張的纖維成分",
+          "(C) 現代注音符號的筆畫數",
+          "(D) 是否有彩色插圖"
+        ],
+        answer: [0],
+        explanation: "答案：(A)。魏晉清談與應對常帶機鋒與弦外之音，結合情境才能讀出幽默與深意。"
+      },
+      {
+        id: 12,
+        unit: "古典寓言與世說新語",
+        difficulty: 2,
+        type: "multiple",
+        question: "【多選】關於文言文閱讀策略，下列哪些方法能有效降低看不懂的挫折感？",
+        options: [
+          "(A) 先掌握句子的主詞、動詞與受詞等核心骨幹",
+          "(B) 善用上下文推測一詞多義在該句中的意思",
+          "(C) 遇到不熟的字詞直接跳過整段不讀",
+          "(D) 留意虛字（如「之、乎、者、也、而、以」）所表達的語氣或邏輯關係"
+        ],
+        answer: [0, 1, 3],
+        explanation: "答案：(A)、(B)、(D)。跳過整段會漏掉關鍵線索，故 (C) 錯誤。"
+      },
+      {
+        id: 13,
+        unit: "古典寓言與世說新語",
+        difficulty: 2,
+        type: "single",
+        question: "文言文中的「詞類活用」是指某些詞在特定語境中臨時改變原本的詞性，例如名詞作動詞使用。",
+        options: ["(A) 是", "(B) 否"],
+        answer: [0],
+        explanation: "答案：(A) 是。在文言句法中，名詞、形容詞有時會依位置與語意轉作動詞或副詞使用。"
+      },
+      {
+        id: 14,
+        unit: "古典寓言與世說新語",
+        difficulty: 1,
+        type: "single",
+        question: "在古典敘事文本中，若角色面對突發狀況能以冷靜或巧妙的比喻化解尷尬，通常凸顯了該人物具備何種特質？",
+        options: [
+          "(A) 急智與應變能力",
+          "(B) 毫無主見、隨波逐流",
+          "(C) 固執己見、拒不溝通",
+          "(D) 記憶力衰退"
+        ],
+        answer: [0],
+        explanation: "答案：(A)。善用譬喻或巧妙回應化解僵局，正是機智與從容的表現。"
+      },
+      {
+        id: 15,
+        unit: "古典寓言與世說新語",
+        difficulty: 3,
+        type: "multiple",
+        question: "【多選】下列關於寓言與名士軼事的比較，哪些敘述正確？",
+        options: [
+          "(A) 寓言側重藉故事闡明道理或規勸世人",
+          "(B) 世說新語類軼事側重呈現人物風神、談吐與處境應對",
+          "(C) 兩者都只能用白話文寫成",
+          "(D) 兩者都能提供思考人生與人際互動的切入點"
+        ],
+        answer: [0, 1, 3],
+        explanation: "答案：(A)、(B)、(D)。古典寓言與《世說新語》皆為文言文本，故 (C) 錯誤。"
+      },
+      {
+        id: 16,
+        unit: "古典寓言與世說新語",
+        difficulty: 2,
+        type: "single",
+        question: "讀文言短文時，若發現某句話帶有反問語氣，通常是為了達到什麼效果？",
+        options: [
+          "(A) 強化肯定的語氣或引發讀者反思",
+          "(B) 表示作者完全不知道答案",
+          "(C) 提醒讀者該段可以刪除",
+          "(D) 轉換成數學公式"
+        ],
+        answer: [0],
+        explanation: "答案：(A)。反問句寓答於問，能加強語勢與說服力。"
+      },
+      {
+        id: 17,
+        unit: "語文常識、修辭與形音義",
+        difficulty: 2,
+        type: "single",
+        question: "「譬喻」修辭必須同時具備「喻體」與「喻詞」，缺一不可。",
+        options: ["(A) 是", "(B) 否"],
+        answer: [1],
+        explanation: "答案：(B) 否。譬喻有明喻、隱喻、略喻、借喻；其中「借喻」只出喻體，不出現喻詞與本體。"
+      },
+      {
+        id: 18,
+        unit: "語文常識、修辭與形音義",
+        difficulty: 1,
+        type: "single",
+        question: "「感時花濺淚，恨別鳥驚心」將花、鳥融入人的悲傷情緒，使景物彷彿也跟著感傷。這主要運用了哪一種修辭技巧？",
+        options: ["(A) 轉化（擬人）", "(B) 誇飾", "(C) 設問", "(D) 映襯"],
+        answer: [0],
+        explanation: "答案：(A)。把花、鳥賦予人的情感反應，屬於轉化修辭中的擬人化。"
+      },
+      {
+        id: 19,
+        unit: "語文常識、修辭與形音義",
+        difficulty: 1,
+        type: "single",
+        question: "判斷字形是否正確時，除了死背字形，最可靠的方式之一是結合什麼線索？",
+        options: [
+          "(A) 形聲字的形符（部首）意義與詞彙結構",
+          "(B) 隨便猜測筆畫較多的一邊",
+          "(C) 只看注音的第一聲或第四聲",
+          "(D) 忽略整個詞語的意思"
+        ],
+        answer: [0],
+        explanation: "答案：(A)。形聲字的形符常與字義相關，結合詞義與構詞能有效辨析形近字。"
+      },
+      {
+        id: 20,
+        unit: "語文常識、修辭與形音義",
+        difficulty: 2,
+        type: "multiple",
+        question: "【多選】關於「映襯」修辭，下列敘述哪些正確？",
+        options: [
+          "(A) 將兩種不同甚至相反的觀念或情境放在一起對照，使彼此更鮮明",
+          "(B) 可分為反襯與對襯等類型",
+          "(C) 一定會使用「像……一樣」作為連接詞",
+          "(D) 常能凸顯主題的對比張力"
+        ],
+        answer: [0, 1, 3],
+        explanation: "答案：(A)、(B)、(D)。使用「像……一樣」是明喻的特徵，故 (C) 錯誤。"
+      },
+      {
+        id: 21,
+        unit: "語文常識、修辭與形音義",
+        difficulty: 3,
+        type: "single",
+        question: "「設問」修辭只包含「疑問句」，不包含「激問」與「提問」。",
+        options: ["(A) 是", "(B) 否"],
+        answer: [1],
+        explanation: "答案：(B) 否。設問依答案是否自明或有無答案，可分為懸問、激問、提問三類。"
+      },
+      {
+        id: 22,
+        unit: "語文常識、修辭與形音義",
+        difficulty: 1,
+        type: "single",
+        question: "在高中國文常見的「一字多義」考題中，同一個字在不同詞語裡意思不同，解題時最關鍵的是什麼？",
+        options: [
+          "(A) 依據前後文語境與詞性判斷",
+          "(B) 永遠選出現次數最多的那個解釋",
+          "(C) 只看該字在字典的第一個義項",
+          "(D) 把所有解釋都當作正確答案"
+        ],
+        answer: [0],
+        explanation: "答案：(A)。詞義隨語境與搭配詞而定，必須放回句子中判讀。"
+      },
+      {
+        id: 23,
+        unit: "語文常識、修辭與形音義",
+        difficulty: 3,
+        type: "multiple",
+        question: "【多選】下列關於成語與詞語運用的提醒，哪些是考試時常見的重點？",
+        options: [
+          "(A) 注意褒貶色彩是否與句意相符",
+          "(B) 留意適用對象（如人、事、物或特定情境）",
+          "(C) 避免望文生義，只憑字面一兩個字就亂套用",
+          "(D) 只要字數是四個字就一定是成語"
+        ],
+        answer: [0, 1, 2],
+        explanation: "答案：(A)、(B)、(C)。四字詞語不一定是成語，還需考量典故出處與固定搭配，故 (D) 錯誤。"
+      },
+      {
+        id: 24,
+        unit: "語文常識、修辭與形音義",
+        difficulty: 1,
+        type: "single",
+        question: "若一句話為了強調某種狀態或情緒，刻意放大或縮小其程度，這通常屬於哪一種修辭？",
+        options: ["(A) 誇飾", "(B) 排比", "(C) 層遞", "(D) 頂真"],
+        answer: [0],
+        explanation: "答案：(A)。誇飾是對客觀事物作超過實際的誇張描寫，以增強感染力。"
+      },
+      {
+        id: 25,
+        unit: "應用文、書信與文學體裁",
+        difficulty: 1,
+        type: "single",
+        question: "撰寫給師長或長輩的書信時，提稱語通常會比給平輩或晚輩的書信更敬重得體。",
+        options: ["(A) 是", "(B) 否"],
+        answer: [0],
+        explanation: "答案：(A) 是。書信稱謂與提稱語須依收信人身分與關係調整，以示禮貌。"
+      },
+      {
+        id: 26,
+        unit: "應用文、書信與文學體裁",
+        difficulty: 2,
+        type: "single",
+        question: "下列關於傳統書信結構的敘述，哪一項正確？",
+        options: [
+          "(A) 稱呼與提稱語通常寫在正文開頭之前，用以尊稱收信人",
+          "(B) 祝頌語只能寫在信封正面",
+          "(C) 署名與日期不需要寫在信末",
+          "(D) 啟封詞只用於電子郵件，傳統書信不用"
+        ],
+        answer: [0],
+        explanation: "答案：(A)。傳統書信一般包含稱呼、提稱語、正文、祝頌語、署名與日期等要素。"
+      },
+      {
+        id: 27,
+        unit: "應用文、書信與文學體裁",
+        difficulty: 1,
+        type: "single",
+        question: "「記敘文、抒情文、議論文、說明文」是常見的文章表達方式分類。若一篇文章旨在清楚條列原理、步驟或事物特徵，最偏向哪一種？",
+        options: ["(A) 說明文", "(B) 抒情文", "(C) 絕句", "(D) 賦"],
+        answer: [0],
+        explanation: "答案：(A)。說明文以客觀、清楚、條理分明地說明事物或事理為主要目的。"
+      },
+      {
+        id: 28,
+        unit: "應用文、書信與文學體裁",
+        difficulty: 2,
+        type: "multiple",
+        question: "【多選】關於近體詩（絕句與律詩）的基本常識，下列哪些敘述正確？",
+        options: [
+          "(A) 絕句每首四句，律詩每首八句",
+          "(B) 常見句式有五言與七言兩種",
+          "(C) 通常講究押韻與平仄協調",
+          "(D) 句數與字數完全沒有限制，可隨意增減"
+        ],
+        answer: [0, 1, 2],
+        explanation: "答案：(A)、(B)、(C)。近體詩對句數、字數、押韻與平仄都有嚴格規範，故 (D) 錯誤。"
+      },
+      {
+        id: 29,
+        unit: "應用文、書信與文學體裁",
+        difficulty: 2,
+        type: "single",
+        question: "閱讀議論文時，找出作者的「主張（論點）」以及用來支持主張的「理由與證據（論據）」，有助於判斷論述是否充分。",
+        options: ["(A) 是", "(B) 否"],
+        answer: [0],
+        explanation: "答案：(A) 是。掌握論點、論據與論證過程，是讀懂議論文的核心關鍵。"
+      },
+      {
+        id: 30,
+        unit: "應用文、書信與文學體裁",
+        difficulty: 3,
+        type: "single",
+        question: "在準備國文期末考時，若想把「課文重點」轉化成自己的複習筆記，下列哪一種方式最有幫助？",
+        options: [
+          "(A) 整理各課主旨、關鍵字詞與易錯修辭／觀念，並搭配錯題回顧",
+          "(B) 只把課本從頭到尾用螢光筆畫滿整頁",
+          "(C) 考前十分鐘才第一次翻開課本目錄",
+          "(D) 只背誦題號而不看題目與解析"
+        ],
+        answer: [0],
+        explanation: "答案：(A)。結構化整理重點與檢討錯題，比整頁畫螢光筆更能真正內化。"
+      }
+    ];
+
+    const diffMeta = {
+      1: { label: "★ 基礎暖身", cls: "badge-diff-1" },
+      2: { label: "★★ 進階挑戰", cls: "badge-diff-2" },
+      3: { label: "★★★ 魔王高難度", cls: "badge-diff-3" }
+    };
+
     // === 30 句浮誇的稱讚 ===
     const praiseList = [
       "天啊！這思考速度簡直超越光速，高一課綱已經裝不下你的大腦了！",
@@ -923,25 +1570,25 @@
       "你的記憶力是內建固態硬碟（SSD）嗎？一秒讀取、零誤差輸出，太神啦！",
       "穩！太穩了！照這個狀態走進考場，考卷都會自己對你點頭致意。",
       "歐拉跟高斯如果知道這題被你秒殺，應該會連夜幫你寫推薦信。",
-      "剛剛這波操作太絲滑了，數學課本的封面人物應該要換成你的照片！",
+      "剛剛這波操作太絲滑了，課本的封面人物應該要換成你的照片！",
       "你的邏輯清晰到像剛擦完的玻璃，連一絲灰塵都找不到。",
-      "確定你是高一生嗎？這解題氣場強到像已經修完微積分的大學教授！",
+      "確定你是高一生嗎？這解題氣場強到像已經修完高階課程的教授！",
       "警報！警報！偵測到超高智商能量波動，建議先去喝口水冷靜一下。",
       "這種題目在你面前根本是紙糊的，連抵抗的機會都沒有就被你擊破了。",
-      "恭喜解鎖「數學界傳說」成就！你的大腦現在正在發光，連螢幕都被照亮了。",
+      "恭喜解鎖「學霸傳說」成就！你的大腦現在正在發光，連螢幕都被照亮了。",
       "剛才那一下不是蒙對的，是實力強到連幸運女神都忍不住幫你拉拉鍊。",
-      "太扯了！這種計算精度，拿去設計火箭軌道都綽綽有餘吧！",
-      "你剛剛的答案簡直是藝術品，建議直接裱框掛在羅浮宮的數學館。",
+      "太扯了！這種判斷精度，拿去當考場偵探都綽綽有餘吧！",
+      "你剛剛的答案簡直是藝術品，建議直接裱框掛在博物館裡。",
       "期末考出題老師看到你這個表現，應該會開始緊張今年題目出太簡單了。",
-      "你的腦袋裡是不是偷偷藏了一台超級電腦？運算速度根本犯規啊！",
+      "你的腦袋裡是不是偷偷藏了一台超級電腦？反應速度根本犯規啊！",
       "這一題的標準答案，應該要直接改寫成「參考你的作法」。",
       "你剛才點下答案的那一刻，空氣中都彷彿響起了交響樂的勝利號角！",
       "完美的解法、無懈可擊的判斷，這就是傳說中的「學霸完全體」嗎？",
-      "連最愛出陷阱題的對數跟圓方程式，在你面前都變得像國小加減法一樣乖巧。",
+      "連最愛出陷阱題的考點，在你面前都變得像國小加減法一樣乖巧。",
       "你的專注力強到能讓時間靜止，剛才那一秒你已經超越了 99% 的考場對手。",
       "拜託留點機會給其他題目表現，它們好歹也是龍騰版精挑細選的考題！",
       "這個答題節奏太舒服了，就像在無人高速公路上開跑車一樣暢通無阻。",
-      "你的大腦記憶體是不是免費無限升級？每個公式都排得整整齊齊隨取隨用。",
+      "你的大腦記憶體是不是免費無限升級？每個重點都排得整整齊齊隨取隨用。",
       "太強了！如果這是一場電競比賽，你剛剛已經完成一場零失誤的五連殺！",
       "你答對的速度快到連錯誤答案都還沒來得及出場，就已經宣佈劇終。",
       "照這個火力推進下去，期末考那天你最大的煩惱可能只剩「提早寫完要幹嘛」。",
@@ -952,7 +1599,7 @@
     // === 30 句浮誇的安慰 ===
     const comfortList = [
       "沒關係！這題只是出題老師派來的煙霧彈，你的靈魂已經拿到 99 分了！",
-      "答錯代表你剛剛成功排除了一個錯誤選項，這是科學家最珍貴的實驗精神。",
+      "答錯代表你剛剛成功排除了一個錯誤選項，這是研究者最珍貴的實驗精神。",
       "這不是失誤，這是戰略性暖機！你現在把這個坑記起來，期末考就直接飛過去。",
       "完全不用慌！連愛因斯坦寫作業的時候都會翻筆記，看一眼解析就滿血復活。",
       "你的勇氣值已經點滿！敢點開這個網頁刷題，你已經贏過 80% 還在滑手機的人。",
@@ -960,7 +1607,7 @@
       "剛剛那個只是草稿，不算數！你的大腦只是在進行「深度除錯模式」。",
       "其實你已經抓到核心感覺了，只差那最後 0.01 公分的距離，下一題一定中！",
       "摔在練習場上總比摔在考場上划算一百倍，恭喜你提前拆掉一顆期末考地雷！",
-      "數學史上最偉大的發現都是從無數次錯誤開始的，你現在正走在偉人的路上。",
+      "學術史上最偉大的發現都是從無數次錯誤開始的，你現在正走在偉人的路上。",
       "這題的設計師肯定是剛失戀才出得這麼刁鑽，絕對不是你的問題！",
       "別氣餒，你剛剛的思路其實很有創意，只是出題老師的腦迴路跟你不一樣而已。",
       "連頂級程式設計師寫 code 都會出現 bug，偶爾算錯一題完全是正常系統運作！",
@@ -969,21 +1616,21 @@
       "聽我說，能在這裡把不會的題目揪出來，你今天的複習效率就已經爆表了。",
       "宇宙都幫你安排好了，現在錯一次，換期末考當天同一題直接閉眼拿分！",
       "你剛剛不是答錯，你只是不小心打開了「隱藏的困難模式」體驗卡。",
-      "沒事的，這題的數字長得太有迷惑性了，連我都差點被它騙過去。",
+      "沒事的，這題的選項長得太有迷惑性了，連我都差點被它騙過去。",
       "失敗是成功之母，那你剛剛已經成功認領了一位非常強大的「成功親戚」。",
       "你的腦細胞正在瘋狂重組升級中，這種微小的卡頓正是變強前的必經特效！",
-      "放心，沒有人規定高一數學第一冊一定要一次全對，敢挑戰你就已經贏了。",
+      "放心，沒有人規定高一課綱一定要一次全對，敢挑戰你就已經贏了。",
       "這題只是想吸引你的注意，好讓你特別記住這個考前最愛出現的小陷阱！",
       "錯誤就像遊戲裡的經驗包，雖然當下扣了一點血，但你的等級正在狂飆。",
       "沒關係，休息兩秒鐘伸個懶腰，等一下你就會發現「喔～原來這麼簡單！」。",
       "出題的人一定沒想到你這麼認真，居然真的在考前就把這道難題給點開來了。",
       "這只是一次小小的前進助跑，蹲得越低，等一下跳進高分區就跳得越高！",
       "別擔心，現在弄懂這題的觀念，等於白白賺到了期末考的一張保命符。",
-      "你的學習態度已經打 100 分了，剩下的只是讓公式慢慢在腦海裡住下來而已。",
+      "你的學習態度已經打 100 分了，剩下的只是讓重點慢慢在腦海裡住下來而已。",
       "恭喜完成一次「高價值踩雷」！看一眼解析，你剛剛已經比三分鐘前的自己更強了。"
     ];
 
-    // === 音效系統（Web Audio API 純前端合成，免外部音檔） ===
+    // === 音效系統 ===
     let soundEnabled = true;
     let audioCtx = null;
 
@@ -1055,7 +1702,9 @@
     }
 
     // === 狀態管理 ===
+    let currentSubject = "math";
     let currentUnit = "ALL";
+    let currentDiff = "ALL";
     let pool = [];
     let currentQuestion = null;
     let answered = false;
@@ -1065,8 +1714,12 @@
     let overlayTimer = null;
 
     // DOM 元素
+    const mainTitle = document.getElementById("mainTitle");
+    const mainSubtitle = document.getElementById("mainSubtitle");
+    const unitFilterBar = document.getElementById("unitFilterBar");
     const qUnit = document.getElementById("qUnit");
     const qType = document.getElementById("qType");
+    const qDiff = document.getElementById("qDiff");
     const qNum = document.getElementById("qNum");
     const qText = document.getElementById("qText");
     const optionsList = document.getElementById("optionsList");
@@ -1089,10 +1742,81 @@
     const soundIcon = document.getElementById("soundIcon");
     const soundLabel = document.getElementById("soundLabel");
 
+    const boardToggle = document.getElementById("boardToggle");
+    const boardLabel = document.getElementById("boardLabel");
+    const whiteboardCard = document.getElementById("whiteboardCard");
+
     const statTotalEl = document.getElementById("statTotal");
     const statCorrectEl = document.getElementById("statCorrect");
     const statComboEl = document.getElementById("statCombo");
     const statRemainEl = document.getElementById("statRemain");
+
+    function getActiveBank() {
+      return currentSubject === "chinese" ? chineseQuestions : mathQuestions;
+    }
+
+    function renderUnitFilters() {
+      const cfg = subjectConfig[currentSubject];
+      unitFilterBar.innerHTML = "";
+
+      const labelSpan = document.createElement("span");
+      labelSpan.className = "filter-label";
+      labelSpan.textContent = "單元：";
+      unitFilterBar.appendChild(labelSpan);
+
+      const allBtn = document.createElement("button");
+      allBtn.type = "button";
+      allBtn.className = "filter-btn" + (currentUnit === "ALL" ? " active" : "");
+      allBtn.dataset.unit = "ALL";
+      allBtn.textContent = "全部單元";
+      unitFilterBar.appendChild(allBtn);
+
+      cfg.units.forEach((unitName) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "filter-btn" + (currentUnit === unitName ? " active" : "");
+        btn.dataset.unit = unitName;
+        btn.textContent = unitName;
+        unitFilterBar.appendChild(btn);
+      });
+
+      unitFilterBar.querySelectorAll(".filter-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          unitFilterBar.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          currentUnit = btn.dataset.unit;
+          refillPool();
+          loadNextQuestion();
+        });
+      });
+    }
+
+    function switchSubject(subject) {
+      if (currentSubject === subject) return;
+      currentSubject = subject;
+      currentUnit = "ALL";
+      currentDiff = "ALL";
+
+      document.querySelectorAll(".subject-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.subject === subject);
+      });
+
+      document.querySelectorAll("#diffFilterBar .diff-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.diff === "ALL");
+      });
+
+      const cfg = subjectConfig[subject];
+      mainTitle.textContent = cfg.title;
+      mainSubtitle.textContent = cfg.subtitle;
+
+      renderUnitFilters();
+      refillPool();
+      loadNextQuestion();
+    }
+
+    document.querySelectorAll(".subject-btn").forEach((btn) => {
+      btn.addEventListener("click", () => switchSubject(btn.dataset.subject));
+    });
 
     soundToggle.addEventListener("click", () => {
       soundEnabled = !soundEnabled;
@@ -1104,6 +1828,15 @@
       }
     });
 
+    boardToggle.addEventListener("click", () => {
+      const isShown = whiteboardCard.classList.toggle("show");
+      boardToggle.classList.toggle("active-board", isShown);
+      boardLabel.textContent = isShown ? "小白板：顯示中" : "小白板：已隱藏";
+      if (isShown) {
+        resizeCanvas(false);
+      }
+    });
+
     function showCenterRainbow(hypeText, combo) {
       if (overlayTimer) {
         clearTimeout(overlayTimer);
@@ -1112,7 +1845,6 @@
         combo >= 3 ? `🌈🔥 ${combo} 連勝・彩虹神光降臨！` : "🌈✨ 回答正確・彩虹神光降臨！";
       rainbowText.textContent = hypeText;
 
-      // 重新觸發進場跳躍動畫
       centerRainbowBanner.style.animation = "none";
       void centerRainbowBanner.offsetWidth;
       centerRainbowBanner.style.animation = "centerPopJump 0.65s cubic-bezier(0.22, 1.55, 0.36, 1) forwards";
@@ -1138,10 +1870,13 @@
     }
 
     function refillPool() {
-      const filtered =
-        currentUnit === "ALL"
-          ? [...questionBank]
-          : questionBank.filter((q) => q.unit === currentUnit);
+      let filtered = [...getActiveBank()];
+      if (currentUnit !== "ALL") {
+        filtered = filtered.filter((q) => q.unit === currentUnit);
+      }
+      if (currentDiff !== "ALL") {
+        filtered = filtered.filter((q) => q.difficulty === Number(currentDiff));
+      }
       for (let i = filtered.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
         [filtered[i], filtered[j]] = [filtered[j], filtered[i]];
@@ -1175,12 +1910,30 @@
       if (pool.length === 0) {
         refillPool();
       }
+      if (pool.length === 0) {
+        qUnit.textContent = "篩選提示";
+        qType.textContent = "無符合題目";
+        qDiff.className = "badge badge-diff-1";
+        qDiff.textContent = "—";
+        qNum.textContent = "";
+        qText.textContent = "目前「單元 + 難度」組合沒有符合的題目，請切換其他條件再試試！";
+        optionsList.innerHTML = "";
+        submitBtn.disabled = true;
+        giveUpBtn.disabled = true;
+        updateStats();
+        return;
+      }
+
       currentQuestion = pool.pop();
       answered = false;
 
+      const cfg = subjectConfig[currentSubject];
+      const dInfo = diffMeta[currentQuestion.difficulty] || diffMeta[1];
       qUnit.textContent = currentQuestion.unit;
       qType.textContent = currentQuestion.type === "multiple" ? "多選題（可複選）" : "單選題";
-      qNum.textContent = `題號 #${currentQuestion.id}`;
+      qDiff.className = `badge ${dInfo.cls}`;
+      qDiff.textContent = dInfo.label;
+      qNum.textContent = `題號 ${cfg.prefix}#${currentQuestion.id}`;
       qText.textContent = currentQuestion.question;
 
       optionsList.innerHTML = "";
@@ -1280,7 +2033,7 @@
     }
 
     submitBtn.addEventListener("click", () => {
-      if (answered) return;
+      if (answered || !currentQuestion) return;
       const checked = Array.from(
         document.querySelectorAll('input[name="quizOption"]:checked')
       ).map((el) => Number(el.value));
@@ -1295,22 +2048,133 @@
     });
 
     giveUpBtn.addEventListener("click", () => {
-      if (answered) return;
+      if (answered || !currentQuestion) return;
       revealResult(false, []);
     });
 
     nextBtn.addEventListener("click", loadNextQuestion);
 
-    document.querySelectorAll(".filter-btn").forEach((btn) => {
+    // 難度篩選
+    document.querySelectorAll("#diffFilterBar .diff-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
-        document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll("#diffFilterBar .diff-btn").forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
-        currentUnit = btn.dataset.unit;
+        currentDiff = btn.dataset.diff;
         refillPool();
         loadNextQuestion();
       });
     });
 
+    // === 隨手算 / 筆記小白板 Canvas 邏輯 ===
+    const canvas = document.getElementById("whiteboardCanvas");
+    const ctx = canvas.getContext("2d");
+    const eraserBtn = document.getElementById("eraserBtn");
+    const clearBoardBtn = document.getElementById("clearBoardBtn");
+    const colorDots = document.querySelectorAll(".color-dot");
+
+    let drawing = false;
+    let isEraser = false;
+    let penColor = "#111827";
+
+    function resizeCanvas(preserve = true) {
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return;
+
+      const dpr = window.devicePixelRatio || 1;
+      let tempCanvas = null;
+
+      if (preserve && canvas.width > 0 && canvas.height > 0) {
+        tempCanvas = document.createElement("canvas");
+        tempCanvas.width = canvas.width;
+        tempCanvas.height = canvas.height;
+        tempCanvas.getContext("2d").drawImage(canvas, 0, 0);
+      }
+
+      canvas.width = Math.round(rect.width * dpr);
+      canvas.height = Math.round(rect.height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+
+      if (tempCanvas) {
+        ctx.save();
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.drawImage(tempCanvas, 0, 0, canvas.width, canvas.height);
+        ctx.restore();
+      }
+    }
+
+    function getPointerPos(e) {
+      const rect = canvas.getBoundingClientRect();
+      return {
+        x: e.clientX - rect.left,
+        y: e.clientY - rect.top
+      };
+    }
+
+    canvas.addEventListener("pointerdown", (e) => {
+      drawing = true;
+      canvas.setPointerCapture(e.pointerId);
+      const pos = getPointerPos(e);
+      ctx.beginPath();
+      ctx.moveTo(pos.x, pos.y);
+    });
+
+    canvas.addEventListener("pointermove", (e) => {
+      if (!drawing) return;
+      const pos = getPointerPos(e);
+      ctx.strokeStyle = isEraser ? "#fcfdff" : penColor;
+      ctx.lineWidth = isEraser ? 22 : 3;
+      ctx.lineTo(pos.x, pos.y);
+      ctx.stroke();
+    });
+
+    function stopDrawing(e) {
+      if (!drawing) return;
+      drawing = false;
+      ctx.closePath();
+      if (e && e.pointerId !== undefined && canvas.hasPointerCapture(e.pointerId)) {
+        canvas.releasePointerCapture(e.pointerId);
+      }
+    }
+
+    canvas.addEventListener("pointerup", stopDrawing);
+    canvas.addEventListener("pointercancel", stopDrawing);
+
+    colorDots.forEach((dot) => {
+      dot.addEventListener("click", () => {
+        isEraser = false;
+        eraserBtn.classList.remove("active-tool");
+        colorDots.forEach((d) => d.classList.remove("active"));
+        dot.classList.add("active");
+        penColor = dot.dataset.color;
+      });
+    });
+
+    eraserBtn.addEventListener("click", () => {
+      isEraser = !isEraser;
+      eraserBtn.classList.toggle("active-tool", isEraser);
+      if (isEraser) {
+        colorDots.forEach((d) => d.classList.remove("active"));
+      } else {
+        const activeDot = Array.from(colorDots).find((d) => d.dataset.color === penColor) || colorDots[0];
+        activeDot.classList.add("active");
+        penColor = activeDot.dataset.color;
+      }
+    });
+
+    clearBoardBtn.addEventListener("click", () => {
+      ctx.save();
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.restore();
+    });
+
+    window.addEventListener("resize", () => resizeCanvas(true));
+
+    // 初始化
+    renderUnitFilters();
+    resizeCanvas(false);
     refillPool();
     loadNextQuestion();
   </script>
