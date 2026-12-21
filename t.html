@@ -17,7 +17,6 @@
       --ok-bg: #ecfdf5;
       --bad: #dc2626;
       --bad-bg: #fef2f2;
-      --accent: #f59e0b;
       --border: #e5e7eb;
     }
 
@@ -45,7 +44,8 @@
 
     header {
       text-align: center;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
+      position: relative;
     }
 
     header h1 {
@@ -61,6 +61,33 @@
     header p {
       color: var(--muted);
       font-size: 0.98rem;
+      margin-bottom: 10px;
+    }
+
+    .sound-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid #d1d5db;
+      background: #ffffff;
+      color: #374151;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+      transition: all 0.2s;
+    }
+
+    .sound-toggle:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .sound-toggle.muted {
+      background: #f3f4f6;
+      color: #6b7280;
     }
 
     .stats-bar {
@@ -334,7 +361,7 @@
     }
 
     .explanation {
-      background: rgba(255, 255, 255, 0.8);
+      background: rgba(255, 255, 255, 0.85);
       padding: 12px 14px;
       border-radius: 10px;
       font-size: 0.94rem;
@@ -343,28 +370,125 @@
       border-left: 4px solid var(--primary);
     }
 
+    /* === 答對時跳出在螢幕正中間的彩虹字體橫幅 === */
+    .center-rainbow-overlay {
+      position: fixed;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 9500;
+      background: rgba(15, 23, 42, 0.25);
+      backdrop-filter: blur(2px);
+      padding: 20px;
+      cursor: pointer;
+    }
+
+    .center-rainbow-overlay.active {
+      display: flex;
+    }
+
+    .center-rainbow-banner {
+      max-width: 720px;
+      width: 100%;
+      background: rgba(17, 24, 39, 0.92);
+      border: 3px solid #ffffff;
+      border-radius: 28px;
+      padding: 28px 24px;
+      text-align: center;
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.45), 0 0 40px rgba(236, 72, 153, 0.6);
+      animation: centerPopJump 0.65s cubic-bezier(0.22, 1.55, 0.36, 1) forwards;
+    }
+
+    .rainbow-kicker {
+      font-size: 1.15rem;
+      font-weight: 900;
+      letter-spacing: 2px;
+      color: #fde047;
+      margin-bottom: 10px;
+    }
+
+    .rainbow-text {
+      font-size: clamp(1.5rem, 4.2vw, 2.55rem);
+      font-weight: 900;
+      line-height: 1.4;
+      background: linear-gradient(
+        90deg,
+        #ff2a5f,
+        #ff9a00,
+        #ffe600,
+        #18e07c,
+        #00c3ff,
+        #9d4edd,
+        #ff2a5f
+      );
+      background-size: 250% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: rainbowFlow 1.8s linear infinite;
+      filter: drop-shadow(0 4px 14px rgba(255, 255, 255, 0.25));
+    }
+
+    .rainbow-hint {
+      margin-top: 14px;
+      font-size: 0.86rem;
+      color: #e5e7eb;
+      opacity: 0.85;
+    }
+
+    @keyframes centerPopJump {
+      0% {
+        transform: translateY(80px) scale(0.35) rotate(-6deg);
+        opacity: 0;
+      }
+      55% {
+        transform: translateY(-22px) scale(1.12) rotate(2deg);
+        opacity: 1;
+      }
+      78% {
+        transform: translateY(8px) scale(0.97) rotate(-1deg);
+      }
+      100% {
+        transform: translateY(0) scale(1.04) rotate(0deg);
+        opacity: 1;
+      }
+    }
+
+    @keyframes rainbowFlow {
+      0% { background-position: 0% center; }
+      100% { background-position: 250% center; }
+    }
+
     @keyframes popIn {
       0% { transform: scale(0.92); opacity: 0; }
       70% { transform: scale(1.03); opacity: 1; }
       100% { transform: scale(1); }
     }
 
-    .shake {
-      animation: shake 0.4s ease;
+    /* === 加大整體震動幅度 === */
+    .shake-mega {
+      animation: shakeMega 0.72s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+      box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.35), 0 18px 40px rgba(220, 38, 38, 0.22);
     }
 
-    @keyframes shake {
-      0%, 100% { transform: translateX(0); }
-      20% { transform: translateX(-8px); }
-      40% { transform: translateX(8px); }
-      60% { transform: translateX(-6px); }
-      80% { transform: translateX(6px); }
+    @keyframes shakeMega {
+      0%   { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+      10%  { transform: translate3d(-20px, -8px, 0) rotate(-3.2deg) scale(1.015); }
+      20%  { transform: translate3d(20px, 7px, 0) rotate(3.2deg) scale(1.015); }
+      30%  { transform: translate3d(-22px, 6px, 0) rotate(-3.5deg) scale(1.02); }
+      40%  { transform: translate3d(22px, -7px, 0) rotate(3.5deg) scale(1.02); }
+      50%  { transform: translate3d(-18px, -5px, 0) rotate(-2.8deg) scale(1.01); }
+      65%  { transform: translate3d(16px, 5px, 0) rotate(2.4deg) scale(1.005); }
+      80%  { transform: translate3d(-10px, -2px, 0) rotate(-1.5deg) scale(1); }
+      90%  { transform: translate3d(8px, 2px, 0) rotate(1deg) scale(1); }
+      100% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
     }
 
     .confetti {
       position: fixed;
       top: -12px;
-      font-size: 1.5rem;
+      font-size: 1.55rem;
       pointer-events: none;
       z-index: 9999;
       animation: fall linear forwards;
@@ -395,10 +519,23 @@
   </style>
 </head>
 <body>
+  <!-- 答對後跳出的螢幕正中央彩虹字體 -->
+  <div class="center-rainbow-overlay" id="centerRainbowOverlay" title="點擊任意處關閉">
+    <div class="center-rainbow-banner" id="centerRainbowBanner">
+      <div class="rainbow-kicker" id="rainbowKicker">✨ 回答正確・神級發揮 ✨</div>
+      <div class="rainbow-text" id="rainbowText"></div>
+      <div class="rainbow-hint">（點擊畫面任意處繼續看解析）</div>
+    </div>
+  </div>
+
   <div class="container">
     <header>
       <h1>高一數學第一冊｜期末考浮誇抽題機</h1>
-      <p>龍騰版核心 30 題隨機抽考，答對吹爆你、答錯暖爆你</p>
+      <p>龍騰版核心 30 題隨機抽考，答對彩虹跳出吹爆你、答錯大震動暖爆你</p>
+      <button type="button" class="sound-toggle" id="soundToggle">
+        <span id="soundIcon">🔊</span>
+        <span id="soundLabel">音效已開啟</span>
+      </button>
     </header>
 
     <div class="stats-bar">
@@ -432,7 +569,7 @@
       <div class="meta-row">
         <span class="badge badge-unit" id="qUnit">單元</span>
         <span class="badge badge-type" id="qType">題型</span>
-        <span class="badge-num" id="qNum">第 1 題</span>
+        <span class="badge-num" id="qNum">題號 #1</span>
       </div>
 
       <div class="question-text" id="qText">題目載入中...</div>
@@ -846,6 +983,77 @@
       "恭喜完成一次「高價值踩雷」！看一眼解析，你剛剛已經比三分鐘前的自己更強了。"
     ];
 
+    // === 音效系統（Web Audio API 純前端合成，免外部音檔） ===
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function getAudioContext() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) {
+          audioCtx = new AudioContextClass();
+        }
+      }
+      if (audioCtx && audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    function playWinSound(combo) {
+      if (!soundEnabled) return;
+      const ctx = getAudioContext();
+      if (!ctx) return;
+
+      const now = ctx.currentTime;
+      const notes = combo >= 3 ? [523.25, 659.25, 783.99, 1046.5, 1318.5] : [523.25, 659.25, 783.99, 1046.5];
+
+      notes.forEach((freq, idx) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(freq, now + idx * 0.085);
+
+        gain.gain.setValueAtTime(0.001, now + idx * 0.085);
+        gain.gain.exponentialRampToValueAtTime(0.22, now + idx * 0.085 + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.085 + 0.28);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now + idx * 0.085);
+        osc.stop(now + idx * 0.085 + 0.3);
+      });
+    }
+
+    function playShakeSound() {
+      if (!soundEnabled) return;
+      const ctx = getAudioContext();
+      if (!ctx) return;
+
+      const now = ctx.currentTime;
+      const steps = [
+        { f: 260, t: 0, d: 0.14 },
+        { f: 210, t: 0.14, d: 0.14 },
+        { f: 155, t: 0.28, d: 0.26 }
+      ];
+
+      steps.forEach((s) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sawtooth";
+        osc.frequency.setValueAtTime(s.f, now + s.t);
+
+        gain.gain.setValueAtTime(0.001, now + s.t);
+        gain.gain.exponentialRampToValueAtTime(0.16, now + s.t + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + s.t + s.d);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now + s.t);
+        osc.stop(now + s.t + s.d + 0.02);
+      });
+    }
+
     // === 狀態管理 ===
     let currentUnit = "ALL";
     let pool = [];
@@ -854,6 +1062,7 @@
     let statTotal = 0;
     let statCorrect = 0;
     let statCombo = 0;
+    let overlayTimer = null;
 
     // DOM 元素
     const qUnit = document.getElementById("qUnit");
@@ -871,10 +1080,58 @@
     const feedbackExp = document.getElementById("feedbackExp");
     const quizCard = document.getElementById("quizCard");
 
+    const centerRainbowOverlay = document.getElementById("centerRainbowOverlay");
+    const centerRainbowBanner = document.getElementById("centerRainbowBanner");
+    const rainbowKicker = document.getElementById("rainbowKicker");
+    const rainbowText = document.getElementById("rainbowText");
+
+    const soundToggle = document.getElementById("soundToggle");
+    const soundIcon = document.getElementById("soundIcon");
+    const soundLabel = document.getElementById("soundLabel");
+
     const statTotalEl = document.getElementById("statTotal");
     const statCorrectEl = document.getElementById("statCorrect");
     const statComboEl = document.getElementById("statCombo");
     const statRemainEl = document.getElementById("statRemain");
+
+    soundToggle.addEventListener("click", () => {
+      soundEnabled = !soundEnabled;
+      soundToggle.classList.toggle("muted", !soundEnabled);
+      soundIcon.textContent = soundEnabled ? "🔊" : "🔇";
+      soundLabel.textContent = soundEnabled ? "音效已開啟" : "音效已靜音";
+      if (soundEnabled) {
+        getAudioContext();
+      }
+    });
+
+    function showCenterRainbow(hypeText, combo) {
+      if (overlayTimer) {
+        clearTimeout(overlayTimer);
+      }
+      rainbowKicker.textContent =
+        combo >= 3 ? `🌈🔥 ${combo} 連勝・彩虹神光降臨！` : "🌈✨ 回答正確・彩虹神光降臨！";
+      rainbowText.textContent = hypeText;
+
+      // 重新觸發進場跳躍動畫
+      centerRainbowBanner.style.animation = "none";
+      void centerRainbowBanner.offsetWidth;
+      centerRainbowBanner.style.animation = "centerPopJump 0.65s cubic-bezier(0.22, 1.55, 0.36, 1) forwards";
+
+      centerRainbowOverlay.classList.add("active");
+
+      overlayTimer = setTimeout(() => {
+        centerRainbowOverlay.classList.remove("active");
+      }, 2800);
+    }
+
+    function hideCenterRainbow() {
+      if (overlayTimer) {
+        clearTimeout(overlayTimer);
+      }
+      centerRainbowOverlay.classList.remove("active");
+    }
+
+    centerRainbowOverlay.addEventListener("click", hideCenterRainbow);
 
     function randomItem(arr) {
       return arr[Math.floor(Math.random() * arr.length)];
@@ -885,7 +1142,6 @@
         currentUnit === "ALL"
           ? [...questionBank]
           : questionBank.filter((q) => q.unit === currentUnit);
-      // Fisher-Yates 洗牌演算法
       for (let i = filtered.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
         [filtered[i], filtered[j]] = [filtered[j], filtered[i]];
@@ -901,8 +1157,8 @@
     }
 
     function spawnConfetti() {
-      const emojis = ["🎉", "✨", "🏆", "🔥", "💯", "👑", "⭐"];
-      for (let i = 0; i < 24; i++) {
+      const emojis = ["🎉", "✨", "🏆", "🔥", "💯", "👑", "🌈", "⭐"];
+      for (let i = 0; i < 32; i++) {
         const el = document.createElement("div");
         el.className = "confetti";
         el.textContent = randomItem(emojis);
@@ -915,6 +1171,7 @@
     }
 
     function loadNextQuestion() {
+      hideCenterRainbow();
       if (pool.length === 0) {
         refillPool();
       }
@@ -959,7 +1216,7 @@
       giveUpBtn.disabled = false;
       feedbackBox.className = "feedback-box";
       comboArea.innerHTML = "";
-      quizCard.classList.remove("shake");
+      quizCard.classList.remove("shake-mega");
       updateStats();
     }
 
@@ -976,7 +1233,6 @@
       giveUpBtn.disabled = true;
       statTotal++;
 
-      // 標記選項對錯顏色
       document.querySelectorAll(".option-item").forEach((label) => {
         const idx = Number(label.dataset.index);
         const input = label.querySelector("input");
@@ -993,24 +1249,30 @@
       if (isCorrect) {
         statCorrect++;
         statCombo++;
+        const praiseText = randomItem(praiseList);
         feedbackBox.className = "feedback-box show ok";
         feedbackTitle.textContent = "🎉 回答正確！";
-        feedbackHype.textContent = randomItem(praiseList);
+        feedbackHype.textContent = praiseText;
         if (statCombo >= 3) {
           comboArea.innerHTML = `<span class="combo-tag">🔥 狂飆 ${statCombo} 連勝！氣場全開！</span>`;
         } else {
           comboArea.innerHTML = "";
         }
+        playWinSound(statCombo);
+        showCenterRainbow(praiseText, statCombo);
         spawnConfetti();
       } else {
         statCombo = 0;
+        const comfortText = randomItem(comfortList);
         feedbackBox.className = "feedback-box show bad";
         feedbackTitle.textContent = "💖 沒事沒事！";
         comboArea.innerHTML = "";
-        feedbackHype.textContent = randomItem(comfortList);
-        quizCard.classList.remove("shake");
-        void quizCard.offsetWidth; // 觸發重繪以重播震動動畫
-        quizCard.classList.add("shake");
+        feedbackHype.textContent = comfortText;
+
+        quizCard.classList.remove("shake-mega");
+        void quizCard.offsetWidth;
+        quizCard.classList.add("shake-mega");
+        playShakeSound();
       }
 
       feedbackExp.innerHTML = `<strong>📖 重點解析：</strong>${currentQuestion.explanation}`;
@@ -1039,7 +1301,6 @@
 
     nextBtn.addEventListener("click", loadNextQuestion);
 
-    // 單元篩選按鈕
     document.querySelectorAll(".filter-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
@@ -1050,7 +1311,6 @@
       });
     });
 
-    // 初始化
     refillPool();
     loadNextQuestion();
   </script>
