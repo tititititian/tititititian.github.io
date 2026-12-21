@@ -1,11 +1,805 @@
 <!DOCTYPE html>
-<html>
-    <head>
-        <meta charset="utf-8">
-        <title>haha</title>
-    </head>
-    <body>
-        <h1>hello world 123</h1>
-    </body>
-</html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>高一數學第一冊｜期末考浮誇抽題機</title>
+  <style>
+    :root {
+      --bg1: #fff6e5;
+      --bg2: #e8f4ff;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --ok: #059669;
+      --ok-bg: #ecfdf5;
+      --bad: #dc2626;
+      --bad-bg: #fef2f2;
+      --accent: #f59e0b;
+      --border: #e5e7eb;
+    }
 
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+      min-height: 100vh;
+      background: linear-gradient(135deg, var(--bg1), var(--bg2));
+      color: var(--text);
+      padding: 24px 16px 60px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 780px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    header h1 {
+      font-size: clamp(1.6rem, 4vw, 2.3rem);
+      font-weight: 800;
+      background: linear-gradient(90deg, #4f46e5, #ec4899, #f59e0b);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 8px;
+    }
+
+    header p {
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .stat-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 8px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+    }
+
+    .stat-box .label {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .stat-box .val {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      font-weight: 700;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 20px;
+      padding: 26px 24px;
+      box-shadow: 0 12px 32px rgba(31, 41, 55, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .badge-unit {
+      background: #eef2ff;
+      color: #4338ca;
+    }
+
+    .badge-type {
+      background: #fef3c7;
+      color: #b45309;
+    }
+
+    .badge-num {
+      margin-left: auto;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .question-text {
+      font-size: 1.18rem;
+      line-height: 1.65;
+      font-weight: 700;
+      margin-bottom: 18px;
+      color: #111827;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .option-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 13px 15px;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      background: #fff;
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+
+    .option-item:hover {
+      border-color: #a5b4fc;
+      background: #f5f7ff;
+    }
+
+    .option-item input {
+      margin-top: 4px;
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .option-item.selected {
+      border-color: var(--primary);
+      background: #eef2ff;
+    }
+
+    .option-item.correct {
+      border-color: var(--ok);
+      background: var(--ok-bg);
+      color: #065f46;
+      font-weight: 700;
+    }
+
+    .option-item.wrong {
+      border-color: var(--bad);
+      background: var(--bad-bg);
+      color: #991b1b;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      flex: 1;
+      min-width: 140px;
+      padding: 12px 18px;
+      border: none;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s, background 0.2s, opacity 0.2s;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: #f3f4f6;
+      color: #374151;
+    }
+
+    .btn-secondary:hover {
+      background: #e5e7eb;
+    }
+
+    .btn-skip {
+      background: #fff7ed;
+      color: #c2410c;
+      border: 1px solid #fed7aa;
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .feedback-box {
+      margin-top: 20px;
+      padding: 18px 20px;
+      border-radius: 16px;
+      display: none;
+      animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .feedback-box.show {
+      display: block;
+    }
+
+    .feedback-box.ok {
+      background: linear-gradient(135deg, #ecfdf5, #fef9c3);
+      border: 2px solid #10b981;
+    }
+
+    .feedback-box.bad {
+      background: linear-gradient(135deg, #fef2f2, #ede9fe);
+      border: 2px solid #f43f5e;
+    }
+
+    .feedback-title {
+      font-size: 1.25rem;
+      font-weight: 900;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .feedback-box.ok .feedback-title {
+      color: #047857;
+    }
+
+    .feedback-box.bad .feedback-title {
+      color: #be123c;
+    }
+
+    .feedback-hype {
+      font-size: 1.08rem;
+      font-weight: 700;
+      line-height: 1.55;
+      margin-bottom: 10px;
+      color: #1f2937;
+    }
+
+    .combo-tag {
+      display: inline-block;
+      margin-bottom: 10px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #f59e0b;
+      color: #fff;
+      font-size: 0.85rem;
+      font-weight: 800;
+    }
+
+    .explanation {
+      background: rgba(255, 255, 255, 0.8);
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 0.94rem;
+      line-height: 1.55;
+      color: #374151;
+      border-left: 4px solid var(--primary);
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.92); opacity: 0; }
+      70% { transform: scale(1.03); opacity: 1; }
+      100% { transform: scale(1); }
+    }
+
+    .shake {
+      animation: shake 0.4s ease;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
+    }
+
+    .confetti {
+      position: fixed;
+      top: -12px;
+      font-size: 1.5rem;
+      pointer-events: none;
+      z-index: 9999;
+      animation: fall linear forwards;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(105vh) rotate(540deg);
+        opacity: 0;
+      }
+    }
+
+    footer {
+      margin-top: 22px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    @media (max-width: 520px) {
+      .stats-bar {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .card {
+        padding: 20px 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>高一數學第一冊｜期末考浮誇抽題機</h1>
+      <p>龍騰版核心 30 題隨機抽考，答對吹爆你、答錯暖爆你</p>
+    </header>
+
+    <div class="stats-bar">
+      <div class="stat-box">
+        <div class="label">已作答</div>
+        <div class="val" id="statTotal">0</div>
+      </div>
+      <div class="stat-box">
+        <div class="label">答對題數</div>
+        <div class="val" id="statCorrect">0</div>
+      </div>
+      <div class="stat-box">
+        <div class="label">連勝 Combo</div>
+        <div class="val" id="statCombo">0</div>
+      </div>
+      <div class="stat-box">
+        <div class="label">本輪剩餘</div>
+        <div class="val" id="statRemain">30</div>
+      </div>
+    </div>
+
+    <div class="filters" id="filterBar">
+      <button class="filter-btn active" data-unit="ALL">全部單元（30題）</button>
+      <button class="filter-btn" data-unit="數與式與絕對值">數與式與絕對值</button>
+      <button class="filter-btn" data-unit="指數與常用對數">指數與常用對數</button>
+      <button class="filter-btn" data-unit="多項式與一元二次方程式">多項式與一元二次方程式</button>
+      <button class="filter-btn" data-unit="直線與圓方程式">直線與圓方程式</button>
+    </div>
+
+    <main class="card" id="quizCard">
+      <div class="meta-row">
+        <span class="badge badge-unit" id="qUnit">單元</span>
+        <span class="badge badge-type" id="qType">題型</span>
+        <span class="badge-num" id="qNum">第 1 題</span>
+      </div>
+
+      <div class="question-text" id="qText">題目載入中...</div>
+
+      <div class="options-list" id="optionsList"></div>
+
+      <div class="actions">
+        <button class="btn btn-primary" id="submitBtn">送出答案</button>
+        <button class="btn btn-skip" id="giveUpBtn">我卡住了（求安慰＋解析）</button>
+        <button class="btn btn-secondary" id="nextBtn">再抽一題</button>
+      </div>
+
+      <div class="feedback-box" id="feedbackBox">
+        <div class="feedback-title" id="feedbackTitle"></div>
+        <div id="comboArea"></div>
+        <div class="feedback-hype" id="feedbackHype"></div>
+        <div class="explanation" id="feedbackExp"></div>
+      </div>
+    </main>
+
+    <footer>高一資訊科技期末專題｜HTML + CSS + JavaScript 靜態網頁（GitHub Pages 部署）</footer>
+  </div>
+
+  <script>
+    // === 30 題龍騰版普高數學第一冊題庫（是非題已統一轉為兩選項選擇題） ===
+    const questionBank = [
+      // 一、數與式與絕對值（1～7）
+      {
+        id: 1,
+        unit: "數與式與絕對值",
+        type: "single",
+        question: "若 a, b 為實數且 a < b，則 a² < b² 恆成立。",
+        options: ["(A) 是", "(B) 否"],
+        answer: [1],
+        explanation: "答案：(B) 否。反例：取 a = -3, b = 1，雖然 -3 < 1，但 (-3)² = 9 > 1² = 1。"
+      },
+      {
+        id: 2,
+        unit: "數與式與絕對值",
+        type: "single",
+        question: "化簡 √(3 + 2√2) 的結果為下列何者？",
+        options: ["(A) 1 + √2", "(B) √2 - 1", "(C) 2 + √2", "(D) 3 + √2"],
+        answer: [0],
+        explanation: "答案：(A)。因為 (1 + √2)² = 1 + 2√2 + 2 = 3 + 2√2，且 1 + √2 > 0。"
+      },
+      {
+        id: 3,
+        unit: "數與式與絕對值",
+        type: "single",
+        question: "在數線上，滿足 |x - 2| ≤ 5 的整數 x 共有幾個？",
+        options: ["(A) 9 個", "(B) 10 個", "(C) 11 個", "(D) 12 個"],
+        answer: [2],
+        explanation: "答案：(C)。展開得 -5 ≤ x - 2 ≤ 5，即 -3 ≤ x ≤ 7，整數共有 7 - (-3) + 1 = 11 個。"
+      },
+      {
+        id: 4,
+        unit: "數與式與絕對值",
+        type: "multiple",
+        question: "【多選】關於絕對值不等式 |x - 3| > 4，下列敘述哪些正確？",
+        options: [
+          "(A) 數線上到 3 的距離大於 4 的點",
+          "(B) 解為 -1 < x < 7",
+          "(C) 解為 x < -1 或 x > 7",
+          "(D) x = 7 是此不等式的解"
+        ],
+        answer: [0, 2],
+        explanation: "答案：(A)、(C)。|7 - 3| = 4 不大於 4，故 (D) 錯誤。"
+      },
+      {
+        id: 5,
+        unit: "數與式與絕對值",
+        type: "single",
+        question: "設 x = 1 / (√5 - 2)，則 x - 1/x 之值為何？",
+        options: ["(A) 4", "(B) 2√5", "(C) 2", "(D) 0"],
+        answer: [0],
+        explanation: "答案：(A)。有理化得 x = √5 + 2，而 1/x = √5 - 2，兩式相減得 4。"
+      },
+      {
+        id: 6,
+        unit: "數與式與絕對值",
+        type: "single",
+        question: "任意兩個有理數之間，必定存在至少一個有理數，也必定存在至少一個無理數。",
+        options: ["(A) 是", "(B) 否"],
+        answer: [0],
+        explanation: "答案：(A) 是。此為實數系的稠密性。"
+      },
+      {
+        id: 7,
+        unit: "數與式與絕對值",
+        type: "single",
+        question: "算幾不等式指出：對正實數 a, b，(a+b)/2 ≥ √(ab)。若 x > 0，則 x + 9/x 的最小值為何？",
+        options: ["(A) 3", "(B) 6", "(C) 9", "(D) 12"],
+        answer: [1],
+        explanation: "答案：(B)。x + 9/x ≥ 2√(x · 9/x) = 2√9 = 6，當 x = 3 時等號成立。"
+      },
+
+      // 二、指數與常用對數（8～15）
+      {
+        id: 8,
+        unit: "指數與常用對數",
+        type: "single",
+        question: "對任意實數 x，指數函數 y = 2ˣ 的圖形都在 x 軸上方，且恆為嚴格遞增函數。",
+        options: ["(A) 是", "(B) 否"],
+        answer: [0],
+        explanation: "答案：(A) 是。底數 2 > 1，因此 2ˣ > 0 且隨 x 增加而嚴格遞增。"
+      },
+      {
+        id: 9,
+        unit: "指數與常用對數",
+        type: "single",
+        question: "計算 (8/27)^(-1/3) 的值為何？",
+        options: ["(A) 2/3", "(B) 3/2", "(C) -3/2", "(D) 9/4"],
+        answer: [1],
+        explanation: "答案：(B)。(2³/3³)^(-1/3) = (2/3)^(-1) = 3/2。"
+      },
+      {
+        id: 10,
+        unit: "指數與常用對數",
+        type: "single",
+        question: "已知 log₁₀ 2 ≈ 0.3010，則 log₁₀ 5 約為多少？",
+        options: ["(A) 0.1505", "(B) 0.6020", "(C) 0.6990", "(D) 1.3010"],
+        answer: [2],
+        explanation: "答案：(C)。log 5 = log(10/2) = 1 - log 2 ≈ 1 - 0.3010 = 0.6990。"
+      },
+      {
+        id: 11,
+        unit: "指數與常用對數",
+        type: "multiple",
+        question: "【多選】設 log₁₀ N = 3.4771，下列關於正數 N 的敘述哪些正確？",
+        options: [
+          "(A) N 是四位數",
+          "(B) N 是五位數",
+          "(C) N 的最高位數字是 3",
+          "(D) log₁₀ N 的首數是 3、尾數是 0.4771"
+        ],
+        answer: [0, 3],
+        explanation: "答案：(A)、(D)（註：首數 3 代表 10³ ≤ N < 10⁴，為四位數；尾數 0.4771 ≈ log 3，最高位數字是 3）。"
+      },
+      {
+        id: 12,
+        unit: "指數與常用對數",
+        type: "single",
+        question: "方程式 4ˣ - 2ˣ⁺¹ - 8 = 0 的實數解 x 為何？",
+        options: ["(A) 1", "(B) 2", "(C) 3", "(D) 4"],
+        answer: [1],
+        explanation: "答案：(B)。令 t = 2ˣ > 0，得 t² - 2t - 8 = 0 ⇒ (t - 4)(t + 2) = 0 ⇒ t = 4 ⇒ x = 2。"
+      },
+      {
+        id: 13,
+        unit: "指數與常用對數",
+        type: "single",
+        question: "log₁₀(a + b) = log₁₀ a + log₁₀ b 對所有正實數 a, b 都成立。",
+        options: ["(A) 是", "(B) 否"],
+        answer: [1],
+        explanation: "答案：(B) 否。對數相加對應真數相乘：log(ab) = log a + log b。"
+      },
+      {
+        id: 14,
+        unit: "指數與常用對數",
+        type: "single",
+        question: "若 5ˣ = 100，則 x 最接近下列哪一個整數？",
+        options: ["(A) 2", "(B) 3", "(C) 4", "(D) 5"],
+        answer: [1],
+        explanation: "答案：(B)。5² = 25，5³ = 125，且 x = 2 / log 5 ≈ 2 / 0.699 ≈ 2.86，最接近 3。"
+      },
+      {
+        id: 15,
+        unit: "指數與常用對數",
+        type: "multiple",
+        question: "【多選】下列哪些對數值為負數？",
+        options: ["(A) log₁₀ 0.5", "(B) log₁₀ 1", "(C) log₁₀ (1/100)", "(D) log₁₀ 10"],
+        answer: [0, 2],
+        explanation: "答案：(A)、(C)。底數大於 1 時，真數介於 0 與 1 之間則對數值為負。"
+      },
+
+      // 三、多項式與一元二次方程式（16～22）
+      {
+        id: 16,
+        unit: "多項式與一元二次方程式",
+        type: "single",
+        question: "一元二次方程式 ax² + bx + c = 0（a ≠ 0）若判別式 Δ = b² - 4ac < 0，則在實數系中無實根。",
+        options: ["(A) 是", "(B) 否"],
+        answer: [0],
+        explanation: "答案：(A) 是。Δ < 0 時，求根公式的根號內為負，故無實數解。"
+      },
+      {
+        id: 17,
+        unit: "多項式與一元二次方程式",
+        type: "single",
+        question: "已知一元二次方程式 x² - 5x + 6 = 0 的兩根為 α, β，則 α² + β² 之值為何？",
+        options: ["(A) 13", "(B) 19", "(C) 25", "(D) 37"],
+        answer: [0],
+        explanation: "答案：(A)。由根與係數關係得 α + β = 5、αβ = 6，故 α² + β² = (α+β)² - 2αβ = 25 - 12 = 13。"
+      },
+      {
+        id: 18,
+        unit: "多項式與一元二次方程式",
+        type: "single",
+        question: "以 x - 2 除多項式 f(x) = x³ - 3x² + kx + 4，所得餘式為 6，則常數 k 為何？",
+        options: ["(A) 2", "(B) 3", "(C) 4", "(D) 6"],
+        answer: [1],
+        explanation: "答案：(B)。由餘式定理得 f(2) = 8 - 12 + 2k + 4 = 2k = 6 ⇒ k = 3。"
+      },
+      {
+        id: 19,
+        unit: "多項式與一元二次方程式",
+        type: "multiple",
+        question: "【多選】關於二次函數 f(x) = -2(x - 1)² + 7 的圖形，下列敘述哪些正確？",
+        options: [
+          "(A) 開口向下",
+          "(B) 頂點座標為 (1, 7)",
+          "(C) 對稱軸方程式為 x = -1",
+          "(D) 函數的最大值為 7"
+        ],
+        answer: [0, 1, 3],
+        explanation: "答案：(A)、(B)、(D)。對稱軸應為 x = 1，故 (C) 錯誤。"
+      },
+      {
+        id: 20,
+        unit: "多項式與一元二次方程式",
+        type: "single",
+        question: "若 x - 1 為多項式 x³ + ax² - 4x + 2 的因式，則 a 的值為何？",
+        options: ["(A) -1", "(B) 0", "(C) 1", "(D) 2"],
+        answer: [2],
+        explanation: "答案：(C)。由因式定理得 f(1) = 1 + a - 4 + 2 = 0 ⇒ a = 1。"
+      },
+      {
+        id: 21,
+        unit: "多項式與一元二次方程式",
+        type: "single",
+        question: "二次不等式 x² - 2x + 5 > 0 的解為所有實數。",
+        options: ["(A) 是", "(B) 否"],
+        answer: [0],
+        explanation: "答案：(A) 是。配方得 x² - 2x + 5 = (x - 1)² + 4 ≥ 4 > 0，對所有實數恆成立。"
+      },
+      {
+        id: 22,
+        unit: "多項式與一元二次方程式",
+        type: "single",
+        question: "一元二次方程式 2x² + 4x + k = 0 有兩個相等實根，則 k 的值為何？",
+        options: ["(A) 1", "(B) 2", "(C) 4", "(D) 8"],
+        answer: [1],
+        explanation: "答案：(B)。重根條件 Δ = 4² - 4(2)(k) = 16 - 8k = 0 ⇒ k = 2。"
+      },
+
+      // 四、直線與圓方程式（23～30）
+      {
+        id: 23,
+        unit: "直線與圓方程式",
+        type: "single",
+        question: "平面上兩條不重合的直線，若斜率相等，則兩線必定平行。",
+        options: ["(A) 是", "(B) 否"],
+        answer: [0],
+        explanation: "答案：(A) 是。兩不重合直線斜率相同，代表傾斜程度一致，必互相平行。"
+      },
+      {
+        id: 24,
+        unit: "直線與圓方程式",
+        type: "single",
+        question: "圓方程式 (x + 3)² + (y - 4)² = 25 的圓心座標與半徑分別為何？",
+        options: [
+          "(A) 圓心 (-3, 4)，半徑 25",
+          "(B) 圓心 (3, -4)，半徑 5",
+          "(C) 圓心 (-3, 4)，半徑 5",
+          "(D) 圓心 (3, -4)，半徑 25"
+        ],
+        answer: [2],
+        explanation: "答案：(C)。標準式 (x - h)² + (y - k)² = r²，故圓心 (-3, 4)、半徑 √25 = 5。"
+      },
+      {
+        id: 25,
+        unit: "直線與圓方程式",
+        type: "single",
+        question: "過點 A(1, 2) 且與直線 3x - 4y + 1 = 0 平行的直線方程式為何？",
+        options: [
+          "(A) 3x - 4y + 5 = 0",
+          "(B) 4x + 3y - 10 = 0",
+          "(C) 3x - 4y - 5 = 0",
+          "(D) 3x + 4y - 11 = 0"
+        ],
+        answer: [0],
+        explanation: "答案：(A)。設平行線為 3x - 4y + c = 0，代入 (1, 2) 得 3 - 8 + c = 0 ⇒ c = 5。"
+      },
+      {
+        id: 26,
+        unit: "直線與圓方程式",
+        type: "multiple",
+        question: "【多選】已知圓 C : x² + y² - 4x + 6y - 12 = 0，下列敘述哪些正確？",
+        options: [
+          "(A) 圓心座標為 (2, -3)",
+          "(B) 半徑為 5",
+          "(C) 點 (5, 1) 在圓 C 上",
+          "(D) 原點 (0, 0) 在圓 C 內部"
+        ],
+        answer: [0, 1, 2, 3],
+        explanation: "答案：(A)、(B)、(C)、(D) 全選。配方得 (x-2)² + (y+3)² = 25；點 (5,1) 代入得 9+16=25 在圓上；原點代入得 4+9=13 < 25 在圓內。"
+      },
+      {
+        id: 27,
+        unit: "直線與圓方程式",
+        type: "single",
+        question: "點 P(2, 3) 到直線 3x + 4y - 8 = 0 的距離為何？",
+        options: ["(A) 2", "(B) 3", "(C) 4", "(D) 5"],
+        answer: [0],
+        explanation: "答案：(A)。d = |3(2) + 4(3) - 8| / √(3² + 4²) = |6 + 12 - 8| / 5 = 10 / 5 = 2。"
+      },
+      {
+        id: 28,
+        unit: "直線與圓方程式",
+        type: "single",
+        question: "若圓的圓心到某直線的距離小於該圓的半徑，則此直線與圓恰有一個交點。",
+        options: ["(A) 是", "(B) 否"],
+        answer: [1],
+        explanation: "答案：(B) 否。距離小於半徑代表「相交於兩點」；距離等於半徑才是「相切於一點」。"
+      },
+      {
+        id: 29,
+        unit: "直線與圓方程式",
+        type: "single",
+        question: "過圓 x² + y² = 25 上一點 (3, 4) 的切線方程式為何？",
+        options: [
+          "(A) 3x + 4y = 25",
+          "(B) 4x - 3y = 0",
+          "(C) 3x - 4y = -7",
+          "(D) 4x + 3y = 25"
+        ],
+        answer: [0],
+        explanation: "答案：(A)。圓 x² + y² = r² 上一點 (x₀, y₀) 的切線公式為 x₀x + y₀y = r²。"
+      },
+      {
+        id: 30,
+        unit: "直線與圓方程式",
+        type: "single",
+        question: "已知兩點 A(-1, 2) 與 B(3, 6)，以線段 AB 為直徑的圓方程式為何？",
+        options: [
+          "(A) (x - 1)² + (y - 4)² = 8",
+          "(B) (x - 1)² + (y - 4)² = 16",
+          "(C) (x + 1)² + (y + 4)² = 8",
+          "(D) (x - 2)² + (y - 4)² = 8"
+        ],
+        answer: [0],
+        explanation: "答案：(A)。中點即圓心為 (1, 4)；直徑平方 = 4² + 4² = 32，故半徑平方 r² = 32 / 4 = 8。"
+      }
+    ];
+
+    // === 30 句浮誇的稱讚 ===
+    const praiseList = [
+      "天啊！這思考速度簡直超越光速，高一課綱已經裝不下你的大腦了！",
+      "全場起立鼓掌！你剛剛答對的那一瞬間，連計算機都感動到想幫你鼓掌。",
+      "這題對別人來說是期末考大魔王，對你來說只是熱身運動的暖身操而已！",
+      "你的記憶力是內建固態硬碟（SSD）嗎？一秒讀取、零誤差輸出，太神啦！",
+      "穩！太穩了！照這個狀態走進考場，考卷都會自己對你點頭致意。",
+      "歐拉跟高斯如果知道這題被你秒殺，應該會連夜幫你寫推薦信。",
+      "剛剛這波操作太絲滑了，數學課本的封面人物應該要換成你的照片！",
+      "你的邏輯清晰到像剛擦完的玻璃，連一絲灰塵都找不到。",
+      "確定你是高一生嗎？這解題氣場強到像已經修完微積分的大學教授！",
+      "警報！警報！偵測到超高智商能量波動，建議先去喝口水冷靜一下。",
+      "這種題目在你面前根本是紙糊的，連抵抗的機會都沒有就被你擊破了。",
+      "恭喜解鎖「數學界傳說」成就！你的大腦現在正在發光，連螢幕都被照亮了。",
+      "剛才那一下不是蒙對的，是實力強到連幸運女神都忍不住幫你拉拉鍊。",
+      "太扯了！這種計算精度，拿去設計火箭軌道都綽綽有餘吧！",
+      "你剛剛的答案簡直是藝術品，建議直接裱框掛在羅浮宮的數學館。",
+      "期末考出題老師看到你這個表現，應該會開始緊張今年題目出太簡單了。",
+      "你的腦袋裡是不是偷偷藏了一台超級電腦？運算速度根本犯規啊！",
+      "這一題的標準答案，應該要直接改寫成「參考你的作法」。",
+      "你剛才點下答案的那一刻，空氣中都彷彿響起了交響樂的勝利號角！",
+      "完美的解法、無懈可擊的判斷，這就是傳說中的「學霸完全體」嗎？",
+      "連最愛出陷阱題的對數跟圓方程式，在你面前都變得像國小加減法一樣乖巧。",
+      "你的專注力強到能讓時間靜止，剛才那一秒你已經超越了 99% 的考場對手。",
+      "拜託留點機會給其他題目表現，它們好歹
